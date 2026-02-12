@@ -1,0 +1,46 @@
+<template>
+  <b-card no-body>
+    <b-card-body>
+      <div class="d-flex align-items-center gap-3">
+        <div>
+          <div class="avatar-lg bg-primary bg-opacity-10 d-flex justify-content-center rounded">
+            <Icon :icon="item.icon" class="fs-32 text-primary align-self-center"></Icon>
+          </div>
+        </div>
+        <div>
+          <b-card-title tag="h4" class="mb-1 d-flex align-items-center gap-2">{{ item.label }}</b-card-title>
+          <p class="text-primary fw-medium fs-20 mb-0">
+            {{ item.prefix }} {{ item.value }} {{ item.suffix }}
+            <span v-if="item.duration" class="fs-13 text-muted ms-1">/ {{ toSentenceCase(item.duration) }}</span>
+          </p>
+        </div>
+
+        <b-dropdown :variant="null" no-caret toggle-class="text-muted card-drop p-0" class="ms-auto">
+          <template v-slot:button-content>
+            <i class="ti ti-dots-vertical"></i>
+          </template>
+          <b-dropdown-item>Action</b-dropdown-item>
+          <b-dropdown-item>Another Action</b-dropdown-item>
+          <b-dropdown-item>Something else here</b-dropdown-item>
+        </b-dropdown>
+      </div>
+    </b-card-body>
+    <b-card-footer class="border-top border-dashed">
+      <a href="#" class="link-primary fw-medium">View More <i class="ti ti-arrow-right"></i></a>
+    </b-card-footer>
+  </b-card>
+</template>
+
+<script setup lang="ts">
+import type {PropType} from "vue";
+import type {StatisticType} from "@/views/apps/hospital/payments/components/data";
+import {Icon} from "@iconify/vue";
+import {toSentenceCase} from "@/helpers/change-casing";
+
+defineProps({
+  item: {
+    type: Object as PropType<StatisticType>,
+    required: true
+  }
+})
+</script>

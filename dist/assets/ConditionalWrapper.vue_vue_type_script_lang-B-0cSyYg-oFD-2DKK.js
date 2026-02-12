@@ -1,0 +1,1 @@
+import{d as i,az as r}from"./index-ZNoJzrQc.js";const o=i({name:"ConditionalWrapper",inheritAttrs:!1,slots:Object,props:{tag:{type:String,default:"div"},skip:{type:Boolean,default:!1}},setup(e,{slots:a,attrs:l}){return()=>{var t,n;return e.skip?(t=a.default)==null?void 0:t.call(a,{}):r(e.tag,{...l},[(n=a.default)==null?void 0:n.call(a,{})])}}});export{o as _};
